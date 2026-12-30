@@ -15,9 +15,13 @@ HamerDesk 是一个独立开发的 Android 启动器 / 桌面系统：手机竖�
 
 ## 截图
 
-| 手机桌面 | 接上显示器的桌面模式 | 关于页 |
-| :---: | :---: | :---: |
-| <img src="screenshots/phone.png" width="240"> | <img src="screenshots/desk.png" width="420"> | <img src="screenshots/about.png" width="240"> |
+| 手机桌面 | 一步 · 多窗口 |
+| :---: | :---: |
+| <img src="screenshots/phone.jpg" width="270"> | <img src="screenshots/onestep.jpg" width="270"> |
+
+| 横屏 / 平板桌面 | 接上显示器的桌面模式 |
+| :---: | :---: |
+| <img src="screenshots/tablet.jpg" width="620"> | <img src="screenshots/desk.jpg" width="620"> |
 
 ---
 
