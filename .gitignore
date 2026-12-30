@@ -1,0 +1,14 @@
+# 安装包不进仓库：改在 Releases 里发
+*.apk
+*.aab
+*.ap_
+release/
+*.keystore
+*.jks
+mapping*.txt
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+local.properties

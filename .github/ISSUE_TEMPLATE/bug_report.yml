@@ -1,0 +1,66 @@
+name: 问题反馈
+description: 报一个 bug 或使用问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先把下面的信息填全，否则很难定位。提交前建议搜一下已有 Issue。
+  - type: input
+    id: version
+    attributes:
+      label: HamerDesk 版本
+      description: 设置 → 关于 里能看到版本号，例如 0.42.0
+      placeholder: 0.42.0
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 机型与系统
+      description: 手机型号、Android 版本；涉及桌面模式请写明显示器分辨率
+      placeholder: PKJ110 / Android 17 / 外接 1920x1280
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 出问题的模块
+      options:
+        - 手机桌面（图标、分页、文件夹、小部件）
+        - Dock / 状态栏 / 控制中心
+        - 桌面模式（接显示器、窗口、多窗口）
+        - 输入法（HamerDesk 输入法、虚拟键盘）
+        - 一步 / 悬浮球 / 取词
+        - 投屏（HamerLink）
+        - 设置页 / 备份恢复
+        - 其它
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 越具体越好，从打开哪个页面、点了什么开始写
+      placeholder: |
+        1. 接上显示器进入桌面模式
+        2. 打开设置 → Dock 风格
+        3. 点「果味十足」
+        4. Dock 变成…
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果 vs 实际结果
+      placeholder: 期望……实际……
+    validations:
+      required: true
+  - type: textarea
+    id: media
+    attributes:
+      label: 截图或录屏
+      description: 直接拖进来即可；崩溃问题请附日志（设置 → 关于 → 崩溃日志，或 /sdcard/HamerDesk/crash/）
+    validations:
+      required: false

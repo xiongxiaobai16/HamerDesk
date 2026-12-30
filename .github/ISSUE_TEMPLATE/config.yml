@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 下载最新版本
+    url: https://github.com/xiongxiaobai16/HamerDesk/releases
+    about: 安装包都在 Releases 里，升级或重装请从这里下
+  - name: 第三方组件与参考资料
+    url: https://github.com/xiongxiaobai16/HamerDesk/blob/main/THIRD_PARTY_NOTICES.md
+    about: 开源依赖清单，以及界面交互参考过哪些产品
