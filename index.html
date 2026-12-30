@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HamerDesk · 把手机接上显示器，就变成一台桌面电脑</title>
+<meta name="description" content="HamerDesk 是一个 Android 桌面系统：手机竖屏是普通桌面，接上显示器就变成带状态栏、应用窗口和悬浮 Dock 的桌面环境。免费使用，源码不公开。">
+<meta name="theme-color" content="#0A3B38">
+<meta property="og:title" content="HamerDesk · Android 桌面系统">
+<meta property="og:description" content="手机接上显示器，就变成一台桌面电脑。免费使用，源码不公开。">
+<meta property="og:image" content="screenshots/desk.jpg">
+<link rel="icon" href="screenshots/phone.jpg">
+<style>
+  /* ===== 设计变量 ===== */
+  :root{
+    --bg:#072B29;
+    --bg-2:#0A3B38;
+    --ink:#EAF6F2;
+    --ink-2:#A9C6BF;
+    --ink-3:#7E9C96;
+    --line:rgba(255,255,255,.12);
+    --line-2:rgba(255,255,255,.07);
+    --glass:rgba(255,255,255,.055);
+    --glass-2:rgba(255,255,255,.09);
+    --mint:#5EE0B4;
+    --mint-2:#2FB68C;
+    --radius:18px;
+    --max:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 620px at 78% -8%, rgba(94,224,180,.16), transparent 60%),
+      radial-gradient(900px 520px at 8% 8%, rgba(26,140,120,.22), transparent 55%),
+      linear-gradient(170deg, var(--bg-2), var(--bg) 46%, #04201F);
+    color:var(--ink);
+    font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.65;
+  }
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* ===== 顶栏 ===== */
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px) saturate(140%);
+    background:rgba(7,43,41,.62);border-bottom:1px solid var(--line-2);transition:box-shadow .3s}
+  header.on{box-shadow:0 10px 30px rgba(0,0,0,.28)}
+  .nav{display:flex;align-items:center;gap:18px;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:.2px}
+  .brand .dot{width:26px;height:26px;border-radius:50%;background:linear-gradient(150deg,#7DEDC4,#2E9C7C);
+    box-shadow:0 4px 14px rgba(94,224,180,.35), inset 0 1px 0 rgba(255,255,255,.55)}
+  .nav .links{display:flex;gap:22px;margin-left:auto;font-size:14px;color:var(--ink-2)}
+  .nav .links a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;
+    border:1px solid var(--line);font-size:14px;transition:.22s;white-space:nowrap}
+  .btn:hover{background:var(--glass-2);border-color:rgba(255,255,255,.26)}
+  .btn.primary{background:linear-gradient(150deg,#6EE8BF,#2AA980);color:#03231F;font-weight:650;
+    border-color:transparent;box-shadow:0 8px 24px rgba(94,224,180,.26)}
+  .btn.primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
+  @media (max-width:820px){.nav .links{display:none}}
+
+  /* ===== 首屏 ===== */
+  .hero{padding:64px 0 40px;display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mint);
+    border:1px solid rgba(94,224,180,.32);background:rgba(94,224,180,.08);
+    padding:5px 12px;border-radius:999px;letter-spacing:.3px}
+  h1{font-size:clamp(30px,4.4vw,50px);line-height:1.18;margin:18px 0 14px;letter-spacing:-.5px;font-weight:700}
+  h1 em{font-style:normal;background:linear-gradient(120deg,#8BF0CC,#39B98F);-webkit-background-clip:text;
+    background-clip:text;color:transparent}
+  .lede{color:var(--ink-2);font-size:16.5px;max-width:38em;margin:0 0 26px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .meta{display:flex;gap:22px;margin-top:30px;flex-wrap:wrap;color:var(--ink-3);font-size:13px}
+  .meta b{color:var(--ink);font-size:19px;font-weight:650;display:block;line-height:1.3}
+  .phone{
+    position:relative;justify-self:center;width:min(300px,72vw);border-radius:38px;overflow:hidden;
+    border:1px solid rgba(255,255,255,.16);
+    box-shadow:0 40px 80px -30px rgba(0,0,0,.75), 0 0 0 10px rgba(255,255,255,.045), inset 0 0 0 1px rgba(255,255,255,.06);
+  }
+  .phone img{width:100%}
+  .phone::after{content:"";position:absolute;inset:0;border-radius:38px;
+    background:linear-gradient(160deg,rgba(255,255,255,.14),transparent 38%)}
+  @media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:40px;gap:34px}.phone{order:-1;width:min(260px,68vw)}}
+
+  /* ===== 通栏大图 ===== */
+  .wide{margin:10px auto 0;border-radius:22px;overflow:hidden;border:1px solid var(--line);
+    box-shadow:0 30px 70px -40px rgba(0,0,0,.9)}
+  .wide img{width:100%;cursor:zoom-in}
+  .cap{color:var(--ink-3);font-size:12.5px;margin-top:10px;text-align:center}
+
+  /* ===== 通用小节 ===== */
+  section{padding:76px 0}
+  .head{max-width:720px;margin-bottom:34px}
+  .head h2{font-size:clamp(22px,2.6vw,32px);margin:0 0 10px;letter-spacing:-.3px}
+  .head p{color:var(--ink-2);margin:0;font-size:15px}
+  .tag{font-size:12px;color:var(--mint);letter-spacing:1.4px;text-transform:uppercase;font-weight:600}
+
+  .grid{display:grid;gap:14px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media (max-width:900px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:620px){.g3,.g4,.g2{grid-template-columns:1fr}}
+
+  .card{background:var(--glass);border:1px solid var(--line-2);border-radius:var(--radius);
+    padding:20px 20px 18px;transition:.25s;backdrop-filter:blur(10px)}
+  .card:hover{background:var(--glass-2);border-color:rgba(255,255,255,.18);transform:translateY(-2px)}
+  .card h3{margin:12px 0 6px;font-size:15.5px;font-weight:650}
+  .card p{margin:0;color:var(--ink-3);font-size:13.5px;line-height:1.7}
+  .ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+    background:linear-gradient(150deg,rgba(94,224,180,.18),rgba(94,224,180,.05));
+    border:1px solid rgba(94,224,180,.26)}
+  .ico svg{width:17px;height:17px;stroke:var(--mint);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ===== 形态展示 ===== */
+  .shots{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .shot{border-radius:16px;overflow:hidden;border:1px solid var(--line-2);background:#082C2A;
+    transition:.25s;position:relative}
+  .shot img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:.4s}
+  .shot:hover img{transform:scale(1.03)}
+  .shot span{position:absolute;left:12px;bottom:10px;font-size:12.5px;color:#EAF6F2;
+    background:rgba(4,26,25,.6);border:1px solid var(--line-2);backdrop-filter:blur(8px);
+    padding:3px 10px;border-radius:999px}
+  .shot.tall{grid-row:span 2}
+  @media (max-width:900px){.shots{grid-template-columns:repeat(2,1fr)}.shot.tall{grid-row:span 1}}
+
+  /* ===== 安装步骤 ===== */
+  .steps{counter-reset:s;display:grid;gap:12px;grid-template-columns:repeat(4,1fr)}
+  .step{position:relative;padding:20px;border-radius:var(--radius);background:var(--glass);
+    border:1px solid var(--line-2)}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;top:14px;right:16px;
+    font-size:34px;font-weight:700;color:rgba(255,255,255,.07);line-height:1}
+  .step h4{margin:0 0 6px;font-size:14.5px}
+  .step p{margin:0;color:var(--ink-3);font-size:13px}
+  @media (max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.steps{grid-template-columns:1fr}}
+
+  /* ===== FAQ ===== */
+  details{border:1px solid var(--line-2);border-radius:14px;background:var(--glass);margin-bottom:10px;overflow:hidden}
+  details summary{cursor:pointer;padding:16px 20px;font-size:14.5px;font-weight:600;list-style:none;display:flex;
+    justify-content:space-between;gap:16px;align-items:center}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";color:var(--mint);font-size:19px;transition:.25s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{margin:0;padding:0 20px 18px;color:var(--ink-2);font-size:13.8px}
+
+  /* ===== 页脚 ===== */
+  footer{border-top:1px solid var(--line-2);padding:44px 0 56px;color:var(--ink-3);font-size:13px}
+  .fgrid{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap}
+  .flinks{display:flex;gap:20px;flex-wrap:wrap}
+  .flinks a:hover{color:var(--ink)}
+  .fine{margin-top:22px;color:#6C8882;font-size:12px;max-width:74em}
+
+  /* ===== 灯箱 ===== */
+  .lb{position:fixed;inset:0;background:rgba(3,18,17,.94);display:none;place-items:center;z-index:99;padding:28px}
+  .lb.on{display:grid}
+  .lb img{max-width:96vw;max-height:92vh;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .lb .x{position:absolute;top:18px;right:22px;font-size:30px;color:#fff;cursor:pointer;opacity:.7}
+  .lb .x:hover{opacity:1}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <div class="brand"><span class="dot"></span>HamerDesk</div>
+    <nav class="links">
+      <a href="#forms">三种形态</a>
+      <a href="#features">功能</a>
+      <a href="#install">安装</a>
+      <a href="#link">HamerLink</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <a class="btn primary" href="https://github.com/xiongxiaobai16/HamerDesk/releases/latest">下载 APK</a>
+  </div>
+</header>
+
+<!-- ===== 首屏 ===== -->
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <span class="kicker">Android 10+ · 免费使用 · 源码不公开</span>
+      <h1>把手机接上显示器，<br>就变成<em>一台桌面电脑</em></h1>
+      <p class="lede">
+        HamerDesk 是一个独立开发的 Android 桌面系统。手机竖屏时是普通桌面，
+        接上显示器或进桌面模式后，变成带状态栏、应用窗口和悬浮 Dock 的桌面环境 ——
+        应用真的开在窗口里，不是把手机画面简单拉大。
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/xiongxiaobai16/HamerDesk/releases/latest">下载最新版</a>
+        <a class="btn" href="https://github.com/xiongxiaobai16/HamerDesk">在 GitHub 上看</a>
+      </div>
+      <div class="meta">
+        <div><b>0.42.0</b>当前版本</div>
+        <div><b>15.8 MB</b>安装包</div>
+        <div><b>Android 10+</b>最低系统</div>
+        <div><b>2 件套</b>HamerDesk + HamerLink</div>
+      </div>
+    </div>
+    <div class="phone"><img src="screenshots/phone.jpg" alt="HamerDesk 手机桌面：竖屏四列图标、居中分页胶囊与 Dock"></div>
+  </div>
+
+  <div class="wide"><img src="screenshots/desk.jpg" alt="HamerDesk 桌面模式：外接显示器上是两个应用窗口，底部是悬浮 Dock" data-lb></div>
+  <p class="cap">接上显示器后的桌面模式：左侧竖屏应用与右侧浏览器的两个窗口同时开着，底部悬浮 Dock 可随时唤起</p>
+</div>
+
+<!-- ===== 三种形态 ===== -->
+<section id="forms">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Forms</span>
+      <h2>同一套桌面，三种形态</h2>
+      <p>同一份布局与设置，随设备形态自动换档：竖直、横放、接显示器，都不是各自再造一套。</p>
+    </div>
+    <div class="shots">
+      <div class="shot tall"><img src="screenshots/phone.jpg" alt="手机竖屏桌面" data-lb><span>手机竖屏</span></div>
+      <div class="shot"><img src="screenshots/onestep.jpg" alt="一步多窗口：左侧槽列、右侧大区，计算器与闹钟并排" data-lb><span>一步 · 多窗口</span></div>
+      <div class="shot"><img src="screenshots/tablet.jpg" alt="横屏三页分栏桌面" data-lb><span>横屏 · 分栏</span></div>
+      <div class="shot"><img src="screenshots/desk.jpg" alt="接上显示器的桌面模式" data-lb><span>外接显示器</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 功能 ===== -->
+<section id="features">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Features</span>
+      <h2>它能做什么</h2>
+      <p>下面这些不是概念图，都是当前版本里真能点到的东西。</p>
+    </div>
+    <div class="grid g3">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+        <h3>接上就进桌面模式</h3>
+        <p>外接屏是真正的桌面画面，手机那块屏仍然是手机桌面，两边互不干扰。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="12" height="9" rx="1.6"/><rect x="9" y="10" width="12" height="9" rx="1.6"/></svg></div>
+        <h3>应用开在窗口里</h3>
+        <p>每个应用跑在自己的虚拟屏上，可拖动、缩放、最大化、缩回小窗，能并排。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 15h16M8 19v-8M12 19V7M16 19v-5"/></svg></div>
+        <h3>三种全局 Dock 风格</h3>
+        <p>默认风格、经典锤风、果味十足；手机与桌面各有一套参数，桌面上是磨砂透明悬浮条。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 19V5M19 5v14"/><rect x="8" y="8" width="3" height="8" rx="1"/><rect x="14" y="10" width="3" height="4" rx="1"/></svg></div>
+        <h3>一步式多窗口</h3>
+        <p>左侧槽列挂应用，右侧大区铺窗口，来回切换不重启、不丢现场。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h2M10 10h2M14 10h2M18 10h0M7 14h10"/></svg></div>
+        <h3>键盘与输入法跟着屏走</h3>
+        <p>接显示器自动切 HamerDesk 输入法，拔掉自动切回系统输入法；物理键盘直通窗口。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-6 3 12 2-8 2 4h5"/></svg></div>
+        <h3>离线语音识别</h3>
+        <p>模型不打包进 APK，从本地导入扩展包，识别全程不出设备。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/></svg></div>
+        <h3>任意应用里唤出一步</h3>
+        <p>可拖拽的悬浮小圆环，默认 34dp、状态栏居中、可全透明，放在角落也不碍事。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Shizuku 免 Root 提权</h3>
+        <p>切输入法、写公共目录这类事借 shell 身份完成，不用 Root，随时可撤销。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h9v10H4z"/><path d="M13 11h4l3 3v3h-7z"/><circle cx="7.5" cy="18.5" r="1.6"/><circle cx="17.5" cy="18.5" r="1.6"/></svg></div>
+        <h3>设置一键备份</h3>
+        <p>桌面布局、图标、壁纸、各项开关存成 JSON，还支持每天自动备份，只留最近 5 份。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 安装 ===== -->
+<section id="install">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Install</span>
+      <h2>装上只要四步</h2>
+      <p>安装包都从 <a href="https://github.com/xiongxiaobai16/HamerDesk/releases" style="color:var(--mint)">Releases</a> 下载，用固定密钥正式签名，装前可比对指纹。</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h4>下载 APK</h4><p>在 Releases 里取最新的 <code>HamerDesk-x.y.z-formal.apk</code>。</p></div>
+      <div class="step"><h4>允许安装</h4><p>系统会提示「未知来源」，放行后安装。</p></div>
+      <div class="step"><h4>给必要权限</h4><p>存储、无障碍、通知；要 shell 级功能就装 Shizuku 并授权。</p></div>
+      <div class="step"><h4>接显示器</h4><p>USB-C 转 HDMI 或扩展坞，插上自动进桌面模式。</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card">
+        <h3 style="margin-top:0">签名指纹</h3>
+        <p style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all;color:var(--ink-2);font-size:12.5px">
+          8347202fc6e2ae90732c3814a1a17b208c0a3fad30fd5d48826af38cb1472aa6
+        </p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">兼容性</h3>
+        <p>最低 Android 10（API 29），只打 arm64-v8a。厂商对虚拟屏、多显示器的限制不同，个别机型需要在开发者选项里允许「强制桌面模式」。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HamerLink ===== -->
+<section id="link">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">HamerLink</span>
+      <h2>老设备也能当第二块屏</h2>
+      <p>配套的接收端 App，单独一个包，装了就停在等待页 —— 全程不需要在那台设备上操作。</p>
+    </div>
+    <div class="grid g3">
+      <div class="card"><h3 style="margin-top:0">自动发现</h3><p>手机打开无线投屏会广播一句探测，接收端应答机型名，列表里点一下就开始投。</p></div>
+      <div class="card"><h3 style="margin-top:0">零操作</h3><p>等待页只有一句提示和版本号，不点任何按钮；停止也由手机发起。</p></div>
+      <div class="card"><h3 style="margin-top:0">低到 Android 4.1</h3><p>不带任何 <code>.so</code>，32 位 / 64 位同一个包，老盒子老平板也装得上。</p></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <p style="color:var(--ink-2)">
+        接收端与主程序放在同一个 Release 里，文件名 <code>HamerLink-x.y.z-formal.apk</code>，
+        与主程序用同一把正式钥匙签名。目前支持 1080p / 60fps，画面比例按接收端真实屏幕换算，不拉伸不留黑边；
+        声音默认从投屏端出，两端都能调音量。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">FAQ</span>
+      <h2>常见问题</h2>
+    </div>
+    <details open>
+      <summary>这是开源软件吗？</summary>
+      <p>不是。HamerDesk 免费使用，但源码不公开，这个站点和 GitHub 仓库只放安装包与文档。界面与交互参考过一些公开产品的做法，逐条写在 <a href="https://github.com/xiongxiaobai16/HamerDesk/blob/main/THIRD_PARTY_NOTICES.md" style="color:var(--mint)">THIRD_PARTY_NOTICES.md</a> 里。</p>
+    </details>
+    <details>
+      <summary>为什么需要 Shizuku？</summary>
+      <p>切换输入法、写公共存储目录、跨应用窗口操作这些事，普通应用权限做不到，又不想让用户 Root。Shizuku 借 ADB 或无线调试拿到 shell 身份，用完可以随时停。</p>
+    </details>
+    <details>
+      <summary>语音识别要联网吗？</summary>
+      <p>不要。模型是本地跑的，体积大所以没打进 APK，用的时候自己导入扩展包，识别过程不出设备。</p>
+    </details>
+    <details>
+      <summary>接上显示器没反应？</summary>
+      <p>先确认系统里能看到外接屏，再检查 HamerDesk 有没有拿到「在其他应用上层显示」权限；部分机型需要在开发者选项里允许「强制桌面模式」。</p>
+    </details>
+    <details>
+      <summary>会把手机原来的桌面换掉吗？</summary>
+      <p>把 HamerDesk 设成默认桌面才会接管 Home 键；不设也能从图标进入。想退回原桌面，在系统设置里改回默认桌面即可。</p>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="brand" style="margin-bottom:10px"><span class="dot"></span>HamerDesk</div>
+        <div>独立开发的 Android 桌面系统 · 免费使用，源码不公开</div>
+      </div>
+      <div class="flinks">
+        <a href="https://github.com/xiongxiaobai16/HamerDesk">GitHub</a>
+        <a href="https://github.com/xiongxiaobai16/HamerDesk/releases">下载</a>
+        <a href="https://github.com/xiongxiaobai16/HamerDesk/blob/main/LICENSE">使用条款</a>
+        <a href="https://github.com/xiongxiaobai16/HamerDesk/blob/main/PRIVACY.md">隐私</a>
+        <a href="https://github.com/xiongxiaobai16/HamerDesk/blob/main/THIRD_PARTY_NOTICES.md">第三方组件</a>
+      </div>
+    </div>
+    <p class="fine">
+      与锤子科技（Smartisan OS / TNT）、三星（Samsung DeX）及其关联公司均无关系，未经其授权，也不代表其立场；
+      本项目不包含它们的图标、字体、壁纸、音效等任何素材。界面与交互的形态参考过一些产品的公开做法，
+      未复制其代码与素材，详见第三方组件说明。
+    </p>
+    <p class="fine" style="margin-top:10px">© <span id="y">2026</span> xiongxiaobai16</p>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><span class="x" id="lbx">×</span><img id="lbi" alt=""></div>
+
+<script>
+  /* 顶栏阴影 */
+  var hd = document.getElementById('top');
+  addEventListener('scroll', function () {
+    hd.classList.toggle('on', scrollY > 8);
+  }, { passive: true });
+
+  /* 年份 */
+  document.getElementById('y').textContent = new Date().getFullYear();
+
+  /* 灯箱：点任意带 data-lb 的图放大，点背景或 × 关闭 */
+  var lb = document.getElementById('lb'), lbi = document.getElementById('lbi');
+  function open(src, alt) {
+    lbi.src = src; lbi.alt = alt || '';
+    lb.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    lb.classList.remove('on');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('img[data-lb]').forEach(function (el) {
+    el.style.cursor = 'zoom-in';
+    el.addEventListener('click', function () { open(el.src, el.alt); });
+  });
+  lb.addEventListener('click', function (e) { if (e.target !== lbi) close(); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+</script>
+</body>
+</html>
