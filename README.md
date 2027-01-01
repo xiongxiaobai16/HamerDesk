@@ -1,148 +1,153 @@
+<p align="center">
+  <a href="README.md"><img alt="English" src="https://img.shields.io/badge/English-%E2%9C%93%20current-2f81f7?style=for-the-badge"></a>
+  <a href="README.zh-CN.md"><img alt="中文" src="https://img.shields.io/badge/%E4%B8%AD%E6%96%87-6b7280?style=for-the-badge"></a>
+</p>
+
 # HamerDesk
 
-**免Root，Android手机、Android平板，一键切换安卓电脑模式。把安卓设备接上显示器，就变成一台Android系统小电脑。**
+**No root required. Turn any Android phone or tablet into a computer with one tap — plug the device into a monitor and it becomes a small Android desktop.**
 
-HamerDesk 是一个独立开发的 Android 启动器 / 桌面系统：手机竖屏时是普通桌面，接上显示器或进桌面模式后，变成带状态栏、应用窗口和悬浮 Dock 的桌面环境。配套的接收端 **HamerLink** 可以把桌面画面无线投到另一台设备或电视上。
+HamerDesk is an independently built Android launcher / desktop system: on a phone in portrait it is an ordinary home screen; once you connect an external display or enter desktop mode, it turns into a desktop environment with a status bar, application windows and a floating dock. The companion receiver app **HamerLink** can cast that desktop over the network to another device or a TV.
 
-- 平台：Android 10 及以上（API 29+）
-- 作者：独立开发者（xiongxiaobai16）
-- 授权：**免费使用，源码不公开**，详见 [LICENSE](LICENSE)
+- Platform: Android 10 and above (API 29+)
+- Author: independent developer (xiongxiaobai16)
+- License: **free to use, source code not public** — see [LICENSE](LICENSE)
 
-> 这个仓库只放**安装包、文档和素材**，源码在私有仓库维护。所以这里不是「开源项目」，是「免费软件」——两者不一样，别误会。
+> This repository only holds **installation packages, documentation and assets**; the source is maintained in a private repository. So this is not an "open-source project" — it is "free software". Those two are not the same thing, please don't mix them up.
 
 ---
 
-## 截图
+## Screenshots
 
-| 手机桌面 | 一步 · 多窗口 |
+| Phone home screen | One Step · multi-window |
 | :---: | :---: |
 | <img src="screenshots/phone.jpg" width="270"> | <img src="screenshots/onestep.jpg" width="270"> |
 
-| 横屏 / 平板桌面 | 接上显示器的桌面模式 |
+| Landscape / tablet home screen | Desktop mode on an external monitor |
 | :---: | :---: |
 | <img src="screenshots/tablet.jpg" width="620"> | <img src="screenshots/desk.jpg" width="620"> |
 
 ---
 
-## 它解决了什么
+## What it solves
 
-绝大多数「手机变桌面」的方案，要么只在自家生态里能用，要么把手机屏幕直接放大（分辨率、比例、输入法全都不对）。HamerDesk 的做法是：
+Most "turn your phone into a desktop" solutions either work only inside the vendor's own ecosystem, or they simply blow up the phone screen — with the wrong resolution, the wrong aspect ratio and the wrong keyboard. HamerDesk does it differently:
 
-1. **接上显示器就自动进桌面模式**：外接屏上是真正的桌面画面（状态栏 + 应用窗口 + Dock），手机自己那块屏还是手机桌面，两边互不干扰。
-2. **应用开在窗口里**：每个应用单独跑在自己的虚拟屏上，可以拖动、缩放、最大化、缩回小窗，不是简单地把手机画面拉大。
-3. **输入法跟着屏走**：手机用系统输入法，接显示器自动切到 HamerDesk 输入法，拔掉自动切回系统输入法。
-4. **一套 Dock 两种形态**：手机上是居中的图标胶囊，桌面上是悬浮在底部的透明 Dock，风格可换。
-
----
-
-## 主要功能
-
-**手机桌面**
-- 4 列图标栅格，多分页，图标可拖动、可跨页、可归入文件夹
-- 图标风格与形状可换（含自绘的渐变立体图标）
-- 小部件：时钟、天气、便签等，固定在桌面右侧列
-- 负一屏：时间天气 + 搜索行 + 两列小部件栅格
-- Dock：发牌手（闪念胶囊）、搜索栏、电池胶囊、最近任务、Wi-Fi 胶囊
-
-**桌面模式（接显示器 / 平板横屏）**
-- 顶部状态栏 + 底部悬浮透明 Dock（磨砂玻璃，颜色与控制中心统一）
-- 应用以窗口形式运行：拖动、缩放、最大化、最小化、多窗口并排
-- 一步式多窗口：左侧槽列 + 右侧大区，应用之间切换不重启
-- 鼠标、键盘、触控板手势（双指滚动、多指切换）直通真实窗口
-
-**三种全局 Dock 风格**
-- 默认风格（手机Dock透明+桌面Dock悬浮透明）
-- 经典锤风（手机Dock经典磨砂+桌面Dock经典磨砂）
-- 果味十足（手机Dock苹果式胶囊，只包住图标不拉满整屏）
-
-**输入与语音**
-- HamerDesk 输入法 + 虚拟键盘，接显示器自动启用、断开自动切回系统输入法
-- 离线语音识别：模型不打包进 APK，支持从本地导入扩展包，识别全程不上网
-
-**其它**
-- 大爆炸式取词（无障碍实现，自家页面可直接用）
-- 任意应用里唤出「一步」侧栏：可拖拽的悬浮小圆环（默认 34dp、状态栏居中、完全透明）
-- 全局设置备份：桌面布局、图标、壁纸、各项开关一键存成 JSON，支持自动备份（保留最近 5 份）
-- 投屏：HamerLink 接收端，推流端自动发现被投屏设备，一键发起；接收端零操作
-- Shizuku 免 Root 提权通道，用于需要 shell 权限的功能
+1. **Plug in a monitor and desktop mode starts by itself.** The external display shows a real desktop picture (status bar + application windows + dock), while the phone's own screen stays a phone home screen. The two sides do not interfere with each other.
+2. **Apps open in windows.** Every app runs on its own virtual display, so a window can be dragged, resized, maximized and shrunk back to a small window — not just a stretched phone screen.
+3. **The keyboard follows the display.** On the phone you use the system input method; connecting a monitor switches to the HamerDesk keyboard automatically, and unplugging switches back.
+4. **One dock, two forms.** A centred icon capsule on the phone, and a floating transparent dock at the bottom of the desktop. The style is switchable.
 
 ---
 
-## 安装
+## Main features
 
-1. 到 [Releases](../../releases) 下载最新的 `HamerDesk-x.y.z-formal.apk`。
-2. 手机上允许「安装未知来源应用」，装好后按提示授予必要权限（存储、无障碍、通知）。
-3. 需要 shell 级功能（切换输入法、写公共目录、部分窗口操作）时，装好 [Shizuku](https://shizuku.rikka.app/) 并授权；不授权也能用，只是相关功能不可用。
-4. 接显示器：用 USB-C 转 HDMI/DP，或 Type-C 扩展坞，插上即自动进桌面模式。
+**Phone home screen**
+- 4-column icon grid, multiple pages; icons can be dragged, moved across pages and grouped into folders
+- Icon style and shape are switchable (including hand-drawn gradient 3D icons)
+- Widgets: clock, weather, notes and more, pinned to the right-hand column
+- Leftmost page: time and weather, a search row and a two-column widget grid
+- Dock: flash-capsule trigger, search bar, battery capsule, recent tasks, Wi-Fi capsule
 
-**校验**：安装包用固定密钥签名，证书 SHA-256 指纹
+**Desktop mode (external monitor / tablet landscape)**
+- Status bar on top and a floating transparent dock at the bottom (frosted glass, colour matched with Control Center)
+- Apps run as windows: drag, resize, maximize, minimize, side-by-side multi-window
+- One Step multitasking: slot column on the left, main area on the right; switching between apps never restarts them
+- Mouse, keyboard and touchpad gestures (two-finger scrolling, multi-finger switching) go straight into real windows
+
+**Three global dock styles**
+- Default (transparent phone dock + floating transparent desktop dock)
+- Classic Smartisan (frosted phone dock + frosted desktop dock)
+- Apple-like (a pill dock on the phone that hugs the icons instead of spanning the whole screen)
+
+**Input and voice**
+- HamerDesk keyboard + virtual keyboard, enabled automatically when a monitor is connected and switched back on disconnect
+- Offline speech recognition: the model is not bundled into the APK and is imported from a local package; recognition never goes online
+
+**Other**
+- Big Bang style word picking (implemented with accessibility; works directly on HamerDesk's own pages)
+- Bring up the One Step sidebar in any app: a draggable floating ring (34dp by default, centred on the status bar, fully transparent)
+- Global settings backup: desktop layout, icons, wallpaper and every toggle saved into one JSON, with automatic backups (the 5 most recent are kept)
+- Screen casting: HamerLink receiver — the sender discovers receivers on the local network automatically and starts with one tap; the receiver needs no interaction at all
+- Shizuku privilege channel without root, for features that need shell-level access
+
+---
+
+## Installation
+
+1. Download the latest `HamerDesk-x.y.z-formal.apk` from [Releases](../../releases).
+2. Allow "install unknown apps" on the phone, then grant the permissions it asks for (storage, accessibility, notifications).
+3. For shell-level features (switching input methods, writing to public folders, some window operations) install [Shizuku](https://shizuku.rikka.app/) and authorize it. HamerDesk still works without it — only those features are unavailable.
+4. External monitor: use a USB-C to HDMI/DP cable or a Type-C hub; desktop mode starts as soon as it is plugged in.
+
+**Verification**: the APK is signed with a fixed key, certificate SHA-256 fingerprint
 
 ```
 8347202fc6e2ae90732c3814a1a17b208c0a3fad30fd5d48826af38cb1472aa6
 ```
 
-每个 Release 的说明里附该版本 APK 的 SHA-256，装前可自行比对。
+Every release lists the SHA-256 of its APK, so you can check it before installing.
 
-### 兼容性
+### Compatibility
 
-- 最低 Android 10（API 29），目标版本跟随最新 SDK
-- 已在 OPPO Find X8（PKB110/PKJ110，Android 16/17）、坚果 TNT go（Android 9 接收端）上实测
-- 不同厂商对 `VirtualDisplay`、多显示器、后台启动的限制不一样，遇到问题请提 [Issue](../../issues)
-
----
-
-## HamerLink（投屏接收端）
-
-独立的接收端 App（包名 `com.chuizios.streamsink`），单独出一个 APK，可以装在旧手机、平板、电视盒子上：
-
-- 下载：到 [Releases](../../releases) 找标签形如 **`hamerlink-v0.4.4`** 的那一条，取 `HamerLink-x.y.z.apk`；
-  接收端有自己的版本号，跟桌面端的 `v0.42.0` 是两条独立的 Release，不会混在一起
-- 跟主程序用同一把正式钥匙签名（指纹相同，可直接放行）
-- 最低 **Android 4.1**（API 16）：不带任何 `.so`，32 位 / 64 位同一个包，老电视盒子、老平板也装得上
-- 打开就停在等待页，不需要任何操作
-- 推流端（HamerDesk 所在手机）自动发现局域网内的接收端，点一下就开始投
-- 支持 1080p / 60fps；画面比例按接收端真实屏幕换算，不拉伸不留黑边
-- 声音默认从投屏端出，手机端可静音；两端都能调音量
-- 已在 **Android 4.3（API 18）** 真机实测：出画面、触控回传都正常。这类老机建议用
-  `1280×720 / 30 帧 / 4 Mbps`（在 2.4G Wi-Fi 上清晰且操控顺）；上到 1600×992@60 / 12 Mbps 会明显不跟手，
-  因为老系统没有低延迟解码，且 2.4G 丢包会变成延迟
+- Minimum Android 10 (API 29); the target version follows the latest SDK
+- Tested on OPPO Find X8 (PKB110/PKJ110, Android 16/17) and on a Nut TNT go (Android 9, as the receiver)
+- Vendors differ in what they restrict around `VirtualDisplay`, multiple displays and background launches; if you run into trouble, please open an [Issue](../../issues)
 
 ---
 
-## 常见问题
+## HamerLink (casting receiver)
 
-**Q：这是开源软件吗？**
-不是。HamerDesk 免费使用，但源码不公开，这个仓库只放安装包和文档。界面与交互上参考过一些公开产品的做法，逐条写在 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 里。
+A separate receiver app (package name `com.chuizios.streamsink`), shipped as its own APK, that can be installed on an old phone, tablet or TV box:
 
-**Q：为什么要用 Shizuku？**
-切换输入法、写公共存储目录、跨应用窗口操作这些事，普通应用权限做不到，又不想让用户 Root。Shizuku 借 ADB 或无线调试拿到 shell 身份，用完可以随时停。
-
-**Q：语音识别要联网吗？**
-不要。语音模型是本地跑的，而且模型体积大，没打进 APK，需要自己导入扩展包。识别过程不出设备。
-
-**Q：接上显示器没反应？**
-先确认显示器识别到了（系统设置里能看到外接屏），再检查 HamerDesk 是否拿到「在其他应用上层显示」权限。部分机型需要在开发者选项里允许「强制桌面模式」。
-
-**Q：会影响手机原来的桌面吗？**
-把 HamerDesk 设成默认桌面才会接管 Home 键；不设也能通过图标进入。想退回原桌面，在系统设置里改回默认桌面即可。
-
----
-
-## 反馈
-
-- 提 Issue 请带上：机型、Android 版本、HamerDesk 版本、复现步骤、截图或录屏
-- 崩溃日志位置：设置 → 关于 → 崩溃日志（也可在 `/sdcard/HamerDesk/crash/` 找到）
+- Download: in [Releases](../../releases) look for the entry tagged **`hamerlink-v0.4.4`** and take `HamerLink-x.y.z.apk`;
+  the receiver has its own version numbers and is released independently of the desktop app's `v0.42.0`-style releases, so the two are never mixed up
+- Signed with the same official key as the main app (identical fingerprint, so it is trusted directly)
+- Minimum **Android 4.1** (API 16): contains no `.so` files, one APK for both 32-bit and 64-bit, so it installs even on old TV boxes and old tablets
+- Opens straight into a waiting screen and requires no operation
+- The sender (the phone running HamerDesk) discovers receivers on the local network automatically; one tap starts casting
+- Supports 1080p / 60 fps; the picture is scaled to the receiver's real screen, with no stretching and no black bars
+- Audio comes out of the receiver by default and the phone can be muted; both ends can adjust the volume
+- Verified on a real **Android 4.3 (API 18)** device: picture and touch forwarding both work. For such old hardware use
+  `1280×720 / 30 fps / 4 Mbps` (clear and responsive on 2.4 GHz Wi-Fi); pushing it to 1600×992@60 / 12 Mbps feels noticeably laggy,
+  because those old systems have no low-latency decoder and 2.4 GHz packet loss turns into delay
 
 ---
 
-## 与其它产品的关系
+## FAQ
 
-HamerDesk 与锤子科技（Smartisan OS / TNT）、三星（Samsung DeX）及其关联公司均无关系，未经其授权，也不代表其立场。本项目不包含它们的图标、字体、壁纸、音效等任何素材。
+**Q: Is this open-source software?**
+No. HamerDesk is free to use, but the source is not public; this repository only holds the APK and the documentation. The interface and interactions take cues from the publicly visible behaviour of some products, listed item by item in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-界面与交互参考过 Smartisan OS / TNT、Samsung DeX、Super Launcher、NeoDesktop、AndroMeld、OpalDesk（MIT）、scrcpy（Apache-2.0）等产品**已经公开可见的做法**，学的是形态与流程，代码、素材全部自己写。完整说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+**Q: Why does it need Shizuku?**
+Switching input methods, writing to public storage and operating windows across apps are things ordinary app permissions cannot do, and we did not want to ask users to root their devices. Shizuku borrows a shell identity through ADB or wireless debugging and can be stopped at any time.
+
+**Q: Does speech recognition need a network connection?**
+No. The speech model runs locally, and since it is large it is not packed into the APK — you import it as an extra package. Recognition never leaves the device.
+
+**Q: Nothing happens when I connect a monitor.**
+First check that the display is recognised (you should see the external screen in system settings), then check that HamerDesk has the "display over other apps" permission. Some models also need "force desktop mode" enabled in developer options.
+
+**Q: Will it replace my phone's own home screen?**
+Only if you set HamerDesk as the default launcher will it take over the Home key; you can also open it from its icon without doing that. To go back, change the default launcher back in system settings.
 
 ---
 
-## 授权
+## Feedback
 
-免费使用；源码不公开；「HamerDesk」这个名字和项目图标不随安装包一并授权。详见 [LICENSE](LICENSE)。
+- When filing an Issue, please include: device model, Android version, HamerDesk version, steps to reproduce, screenshots or a screen recording
+- Crash logs: Settings → About → Crash logs (also available under `/sdcard/HamerDesk/crash/`)
+
+---
+
+## Relationship to other products
+
+HamerDesk has no relationship with Smartisan Technology (Smartisan OS / TNT), Samsung (Samsung DeX) or their affiliates, is not authorized by them and does not represent their positions. This project contains none of their icons, fonts, wallpapers, sound effects or any other assets.
+
+The interface and interactions take inspiration from the **already publicly visible** behaviour of Smartisan OS / TNT, Samsung DeX, Super Launcher, NeoDesktop, AndroMeld, OpalDesk (MIT) and scrcpy (Apache-2.0); what was studied is form and flow — all code and assets are written by ourselves. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the full statement.
+
+---
+
+## License
+
+Free to use; source not public; the name "HamerDesk" and the project icon are not licensed together with the APK. See [LICENSE](LICENSE) for details.
